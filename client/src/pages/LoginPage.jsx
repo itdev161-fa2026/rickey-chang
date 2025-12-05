@@ -2,6 +2,7 @@ import { useContext, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../context/authContext";
 import Login from "../components/Login";
+import { toast } from "react-hot-toast";
 import "./AuthPages.css";
 
 const LoginPage = () => {
@@ -16,9 +17,18 @@ const LoginPage = () => {
   }, [user, navigate]);
 
   const handleLogin = async (email, password) => {
-    const result = await login(email, password);
-    if (result.success) {
-      navigate("/");
+    try {
+      const result = await login(email, password);
+
+      if (result.success) {
+        toast.success("Login Success");
+        navigate("/");
+      } else {
+        toast.error(result.message || "Login Failed");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Login failed. Please try again.");
     }
   };
 
