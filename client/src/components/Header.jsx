@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { AuthContext } from "../context/authContext";
 import "./Header.css";
 
-const Header = () => {
+const Header = ({ theme, toggleTheme }) => {
   const { user, logout } = useContext(AuthContext);
 
   const handleLogout = () => {
@@ -37,6 +37,9 @@ const Header = () => {
               </Link>
             </>
           )}
+          <button className="theme-toggle-btn" onClick={toggleTheme}>
+            {theme === "light" ? "Dark" : "Light"}
+          </button>
         </nav>
       </div>
     </header>

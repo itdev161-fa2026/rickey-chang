@@ -15,33 +15,29 @@ dotenv.config();
 // Initialize express application
 const app = express();
 
-// Connect to the Database
+// Connect to the database
 connectDatabase();
 
- // Enable CORS
+// Enable CORS
 app.use(cors());
 
 // Configure Middleware
 app.use(express.json({ extended: false }));
 
 // API endpoints
-/**
- * @route GET /
- * @desc Test endpoint
- */
 app.get("/", (req, res) =>
   res.send("http get request sent to root api endpoint")
 );
 
 /**
- * @route Post api/users
- * @desc Register user
+ * @route   POST api/users
+ * @desc    Register user
  */
 app.post(
   "/api/users",
   [
-    check("name", "Please enter your name").not().isEmpty(),
-    check("email", "Please enter a valid email").isEmail(),
+    check("name", "Name is required").not().isEmpty(),
+    check("email", "Please include a valid email").isEmail(),
     check(
       "password",
       "Please enter a password with 6 or more characters"
@@ -82,8 +78,6 @@ app.post(
       const payload = {
         user: {
           id: user.id,
-          id: user.id,
-          name: user.name
         },
       };
 
@@ -146,8 +140,6 @@ app.post(
       const payload = {
         user: {
           id: user.id,
-          id: user.id,
-          name: user.name
         },
       };
 
@@ -326,5 +318,5 @@ app.delete("/api/posts/:id", auth, async (req, res) => {
   }
 });
 
-// Connection Listener
-app.listen(3000, () => console.log("Express server running on port 3000"));
+// Connection listener
+app.listen(3000, () => console.log(`Express server running on port 3000`));

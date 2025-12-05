@@ -1,8 +1,9 @@
 .header {
-  background-color: #282c34;
-  color: white;
+  background-color: var(--header-bg);
+  color: var(--header-text);
   padding: 1rem 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .header-container {
@@ -15,7 +16,7 @@
 }
 
 .header-title {
-  color: white;
+  color: var(--header-text);
   text-decoration: none;
 }
 
@@ -31,35 +32,50 @@
 }
 
 .nav-link {
-  color: white;
+  color: var(--header-text);
   text-decoration: none;
   font-size: 1.1rem;
   transition: color 0.3s;
 }
 
 .nav-link:hover {
-  color: #61dafb;
+  color: var(--link-color);
 }
 
 .user-welcome {
-  color: #61dafb;
+  color: var(--link-color);
   font-size: 1rem;
   font-weight: 500;
 }
 
 .nav-button {
   background-color: transparent;
-  color: white;
-  border: 2px solid white;
+  color: var(--header-text);
+  border: 2px solid var(--header-text);
   padding: 0.5rem 1rem;
   border-radius: 4px;
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
 }
 
 .nav-button:hover {
-  background-color: white;
-  color: #282c34;
+  background-color: var(--header-text);
+  color: var(--header-bg);
+}
+
+.theme-toggle-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--header-text);
+  background-color: transparent;
+  color: var(--header-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--header-text);
+  color: var(--header-bg);
 }

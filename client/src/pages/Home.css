@@ -28,7 +28,7 @@
 }
 
 .home-header h1 {
-  color: #282c34;
+  color: var(--header-text);
   margin: 0;
   margin-bottom: 0.5rem;
 }
